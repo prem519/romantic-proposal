@@ -1,0 +1,375 @@
+
+:root {
+  --pink: #ff6fa5;
+  --purple: #a86bff;
+  --red: #ff5d8f;
+  --light-pink: #ffd1e8;
+  --glass-bg: rgba(255, 255, 255, 0.18);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --text-dark: #4a2545;
+  --shadow: 0 8px 32px rgba(120, 30, 90, 0.25);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(-45deg, #ff9ecb, #c39bff, #ff7eb3, #a06bff);
+  background-size: 400% 400%;
+  animation: gradientShift 18s ease infinite;
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: linear-gradient(135deg, #ff9ecb, #a06bff);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+.loader-heart {
+  font-size: 5rem;
+  animation: heartbeat 1.1s ease-in-out infinite;
+}
+.loader-text {
+  margin-top: 20px;
+  color: #fff;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.2); }
+  40% { transform: scale(0.95); }
+  60% { transform: scale(1.15); }
+}
+
+
+#bg-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.floatie {
+  position: absolute;
+  bottom: -50px;
+  font-size: 1.5rem;
+  opacity: 0.8;
+  animation: floatUp linear infinite;
+  user-select: none;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+  100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+.petal {
+  position: absolute;
+  top: -50px;
+  font-size: 1.4rem;
+  animation: petalFall linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+@keyframes petalFall {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(110vh) rotate(380deg); }
+}
+.star {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  animation: twinkle ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+
+#app {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+}
+.page.active {
+  display: flex;
+  animation: pageIn 0.6s ease;
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 50px 40px;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+}
+.glass-card-wide {
+  max-width: 720px;
+}
+
+.heading {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.1rem;
+  margin-bottom: 30px;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(120,30,90,0.4);
+}
+.big-heading {
+  font-family: 'Dancing Script', cursive;
+  font-size: 3rem;
+  margin-bottom: 25px;
+  color: #fff;
+  text-shadow: 0 2px 16px rgba(120,30,90,0.45);
+}
+.emoji { display: inline-block; animation: heartbeat 1.4s ease-in-out infinite; }
+
+.btn-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: center;
+  align-items: center;
+  min-height: 70px;
+}
+
+.btn {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(150, 40, 110, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, font-size 0.25s ease, padding 0.25s ease;
+}
+.btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 10px 26px rgba(150, 40, 110, 0.45);
+}
+.btn:active { transform: scale(0.96); }
+
+.btn-no {
+  background: linear-gradient(135deg, #c7c7c7, #9b9b9b);
+  position: relative;
+}
+
+.btn-choice {
+  min-width: 130px;
+}
+
+
+#page-1 #love-btn-row {
+  position: relative;
+  min-height: 220px;
+}
+#love-no.escaping {
+  position: absolute;
+}
+
+.funny-msg {
+  margin-top: 22px;
+  color: #fff;
+  font-weight: 500;
+  font-size: 1rem;
+  min-height: 24px;
+  text-shadow: 0 2px 8px rgba(120,30,90,0.4);
+  animation: popIn 0.4s ease;
+}
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+.text-input {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255,255,255,0.55);
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  margin-bottom: 12px;
+  transition: box-shadow 0.2s ease;
+}
+.text-input:focus {
+  box-shadow: 0 0 0 3px rgba(255, 111, 165, 0.5);
+}
+.error-msg {
+  color: #fff0f5;
+  background: rgba(200, 30, 90, 0.4);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  min-height: 18px;
+  margin-bottom: 14px;
+  display: none;
+}
+.error-msg.show { display: inline-block; }
+
+/* ===========================
+   FOOD GRID
+=========================== */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 14px;
+  margin: 25px 0 30px;
+}
+.food-card {
+  background: rgba(255,255,255,0.35);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 18px 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  text-align: center;
+}
+.food-card:hover {
+  transform: translateY(-4px) scale(1.05);
+  background: rgba(255,255,255,0.5);
+}
+.food-card .food-emoji {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 6px;
+}
+.food-card .food-name {
+  font-size: 0.78rem;
+  color: #fff;
+  font-weight: 500;
+}
+.food-card.selected {
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  box-shadow: 0 0 20px rgba(255, 111, 165, 0.7);
+  transform: translateY(-4px) scale(1.06);
+}
+
+
+.pay-animation {
+  position: relative;
+  height: 80px;
+  margin-top: 15px;
+  font-size: 1.3rem;
+  color: #fff;
+  font-weight: 600;
+}
+.money-fly {
+  position: absolute;
+  font-size: 1.8rem;
+  animation: flyMoney 1.4s ease-out forwards;
+}
+@keyframes flyMoney {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(-120px) translateX(var(--dx, 0px)) rotate(360deg); opacity: 0; }
+}
+
+
+.final-card {
+  text-align: center;
+}
+.final-details {
+  margin: 20px 0;
+  color: #fff;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+.final-message {
+  margin: 25px auto 20px;
+  max-width: 460px;
+  font-style: italic;
+  color: #fff;
+  border-left: 3px solid #fff;
+  padding-left: 16px;
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.7;
+  min-height: 110px;
+}
+.music-btn {
+  margin-top: 10px;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 26px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.3);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.music-btn:hover {
+  background: rgba(255,255,255,0.45);
+}
+
+
+.firework {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 60;
+  animation: fireworkPop 1s ease-out forwards;
+}
+@keyframes fireworkPop {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+
+@media (max-width: 600px) {
+  .glass-card { padding: 36px 22px; }
+  .big-heading { font-size: 2.2rem; }
+  .heading { font-size: 1.6rem; }
+  .btn { padding: 12px 24px; font-size: 0.9rem; }
+  .food-grid { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
+}

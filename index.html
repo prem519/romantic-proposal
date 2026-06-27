@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You? 💞</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+<div id="loader">
+  <div class="loader-heart">❤️</div>
+  <p class="loader-text">Loading something special...</p>
+</div>
+
+
+<div id="bg-fx"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<div id="app">
+
+
+  <section class="page active" id="page-1">
+    <div class="glass-card">
+      <h1 class="big-heading">Do You Love Me? <span class="emoji">❤️</span></h1>
+      <div class="btn-row" id="love-btn-row">
+        <button class="btn btn-yes" id="love-yes">💖 Yes</button>
+        <button class="btn btn-no" id="love-no">😢 No</button>
+      </div>
+      <p class="funny-msg" id="love-funny-msg"></p>
+    </div>
+  </section>
+
+ 
+  <section class="page" id="page-2">
+    <div class="glass-card">
+      <h1 class="heading">Do you want to date me? <span class="emoji">❤️</span></h1>
+      <div class="btn-row">
+        <button class="btn btn-yes" id="date-yes">Yes</button>
+        <button class="btn btn-no" id="date-no">No</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-3">
+    <div class="glass-card">
+      <h1 class="heading">Who do you choose? <span class="emoji">❤️</span></h1>
+      <div class="btn-row">
+        <button class="btn btn-choice" id="choice-you">👤 You</button>
+        <button class="btn btn-choice" id="choice-me">🥰 Me</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="page-4">
+    <div class="glass-card">
+      <h1 class="heading">Where should we go? <span class="emoji">🌸</span></h1>
+      <input type="text" id="place-input" class="text-input" placeholder="Enter your favorite place...">
+      <p class="error-msg" id="place-error"></p>
+      <button class="btn btn-yes" id="place-continue">Continue 💕</button>
+    </div>
+  </section>
+
+  <section class="page" id="page-5">
+    <div class="glass-card glass-card-wide">
+      <h1 class="heading">What shall we eat together? <span class="emoji">🍽️</span></h1>
+      <div class="food-grid" id="food-grid"></div>
+      <button class="btn btn-yes" id="food-continue">Continue 💕</button>
+    </div>
+  </section>
+
+  <section class="page" id="page-6">
+    <div class="glass-card">
+      <h1 class="heading">Who will pay the bill? <span class="emoji">💳</span></h1>
+      <div class="btn-row">
+        <button class="btn btn-choice" id="pay-you">😎 Me</button>
+        <button class="btn btn-choice" id="pay-me">🥰 You</button>
+      </div>
+      <div class="pay-animation" id="pay-animation"></div>
+    </div>
+  </section>
+
+  
+  <section class="page" id="page-7">
+    <div class="glass-card glass-card-wide final-card">
+      <h1 class="big-heading typing" id="final-heading">I Love You 💞</h1>
+      <div class="final-details">
+        <p><span class="emoji">❤️</span> Date Place: <strong id="final-place"></strong></p>
+        <p><span class="emoji">🍽️</span> Foods: <strong id="final-foods"></strong></p>
+      </div>
+      <blockquote class="final-message" id="final-message"></blockquote>
+      <button class="music-btn" id="music-toggle">🔊 Play Music</button>
+    </div>
+  </section>
+
+</div>
+
+<audio id="bg-audio" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8e70c1530.mp3" type="audio/mpeg">
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>
